@@ -1,0 +1,32 @@
+name: Build windows cli
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install stuff
+        run: pip install pyinstaller
+
+      - name: Build single-file CLI executable
+        run: |
+          pyinstaller --onefile --console --paths src --name ssrb2mpm-cli src/main.py
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: ssrb2mpm-cli-windows
+          path: dist/ssrb2mpm-cli.exe
