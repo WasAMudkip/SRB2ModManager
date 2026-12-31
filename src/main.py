@@ -1,5 +1,40 @@
-print("""===============
+modes = {"0", "1", "2", "3", "4", "5", "6"}
+
+print("""====================
 Mudkip's Simple
 Sonic Robo Blast 2
 Mod Profile Manager!
-===============""")
+====================""")
+print("--------------------")
+print("Modes:")
+print("0 - Help")
+print("1 - Input SRB2 directory")
+print("2 - View addons")
+print("3 - Make a profile")
+print("4 - Manage a profile")
+print("5 - Make a shortcut from profile")
+print("6 - Exit")
+print("--------------------")
+
+while True:
+    mode = input("Select a mode (0-6): ").strip()
+    
+    if mode in modes:
+        mode = int(mode)
+        break
+    else:
+        print("Invalid mode.")
+ 
+       
+if mode == 0:
+		print("--------------------")
+		print("0 - You're here")
+		print("1 - Input directory of the SRB2 game folder with data")
+		print("2 - View addons from your addons folder")
+		print("3 - Make a mod profile with a name")
+		print("4 - Delete a mod profile")
+		print("5 - Outputs the needed stuff to make a shortcut")
+		print("6 - Exits the tool")
+		print("--------------------")
+		
+ 
