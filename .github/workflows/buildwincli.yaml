@@ -3,6 +3,8 @@ name: Build windows cli
 on:
   push:
     branches: [ main ]
+    paths:
+      - 'src/**'
   workflow_dispatch:
 
 jobs:
@@ -21,9 +23,9 @@ jobs:
       - name: Install stuff
         run: pip install pyinstaller
 
-      - name: Build single-file CLI executable
+      - name: Build cli
         run: |
-          pyinstaller --onefile --console --paths src --name ssrb2mpm-cli src/main.py
+          pyinstaller --onefile --console --paths src --icon=src/sonicicon.ico --name ssrb2mpm-cli src/main.py
 
       - name: Upload
         uses: actions/upload-artifact@v4
